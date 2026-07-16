@@ -66,9 +66,19 @@ export default function GridFlashcard({ card, onEdit, onObservation }) {
       </div>
 
       <div className="grid-real-card-hover-actions">
-        <button type="button" onClick={() => setActiveSide((current) => current === 'front' ? 'back' : 'front')}>
-          <RefreshCw size={16} /> <span>Flip</span>
-        </button>
+        <button
+  type="button"
+  onClick={(event) => {
+    event.stopPropagation()
+
+    setActiveSide((current) =>
+      current === 'front' ? 'back' : 'front',
+    )
+  }}
+>
+  <RefreshCw size={16} />
+  <span>Flip</span>
+</button>
         <button type="button" onClick={() => onEdit?.(card)}>
           <Edit3 size={16} /> <span>Edit</span>
         </button>
